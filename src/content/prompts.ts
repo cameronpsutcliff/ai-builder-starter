@@ -10,6 +10,18 @@ export interface StarterPrompt {
 
 export const starterPrompts: StarterPrompt[] = [
   {
+    id: 'ecosystem-discovery',
+    step: 'Step 0',
+    title: 'Machine & Subscription Fan-Out Discovery',
+    goal: 'Map installed CLIs, hardware, and existing subscription lanes (zero secrets), and choose lean Core vs. minimal skills.',
+    prompt:
+      'Run bash scripts/discover-ecosystem.sh (read-only, never print secrets, tokens, or env var values) to check ' +
+      'which agent CLIs and IDEs I have installed (agy, claude, codex, cursor-agent, grok, kiro-cli, ollama), my ' +
+      'OS/RAM/GPU, and my existing subscription lanes. Summarize what is already ready without installing anything ' +
+      'yet, then ask whether I want to adopt Cameron\'s lean Core foundation skills in CAPABILITY-INDEX.md ' +
+      '(avoiding 64-skill context bloat) or start minimal.',
+  },
+  {
     id: 'kickoff-brand',
     step: 'Step 1',
     title: 'Boot & Personal Brand',
@@ -23,24 +35,26 @@ export const starterPrompts: StarterPrompt[] = [
   {
     id: 'passion-brainstorm',
     step: 'Step 2',
-    title: 'Passion-Project Questionnaire',
-    goal: 'Find three concrete project ideas in what you genuinely care about outside work.',
+    title: 'Guided Interview & Passion-to-Business Pitch',
+    goal: 'Uncover what you love and how it can serve a real business function, then pick from 3 concrete ideas.',
     prompt:
-      'Ask what I love doing outside work, what I track or compare, and what I keep doing by hand. Pitch exactly ' +
-      'three concrete interactive projects to seed my site. For each, name the visitor, what they do, the immediate ' +
-      'result, and the smallest version we can build. Let me choose one.',
+      'Interview me two or three questions at a time: Who am I? What am I interested in? What kind of website do ' +
+      'I want to host? What am I passionate about that can also serve a real business function? Pitch 3 concrete ' +
+      'interactive ideas to seed my site. For each, name the visitor, what they do, the immediate result, the real ' +
+      'business function it serves, and the smallest working version. Teach me effective AI habits along the way ' +
+      '(small scoped slices, lean context, lint/test guardrails, and live browser verification), and let me choose one.',
   },
   {
     id: 'engineering-skillset',
     step: 'Step 3',
-    title: 'Install Your Lightweight SDLC & Skills Skillset BEFORE Building',
-    goal: 'Set up a few engineering habits now so your project can grow with you.',
+    title: 'Install Your Lightweight SDLC & Lean Skills',
+    goal: 'Set up a few engineering habits now (using CAPABILITY-INDEX.md if opted in) without context bloat.',
     prompt:
-      'Before building the app, help me set up a lightweight software development workflow and reusable agent ' +
-      'skills. Add a small glossary, use short architecture decision records (ADRs) to capture decisions and why we ' +
-      'made them, give the agent only the context it needs for each small slice, turn repeated mistakes into lint ' +
-      'rules or tests instead of adding more prose, and agree on a verify-before-shipping checklist that checks ' +
-      'rendered UI in a real browser. Use the existing repo layout and preserve what already works.',
+      'Before writing app code, help me set up a lightweight SDLC based on my choice in Step 0 (either the lean ' +
+      'Core 7 habits + on-demand CAPABILITY-INDEX.md, or Minimal Mode). Add a small glossary if needed, use short ' +
+      'architecture decision records (ADRs) to capture consequential choices and why we made them, give the agent ' +
+      'only the context it needs for each small slice, turn repeated mistakes into lint rules or tests instead of ' +
+      'adding more prose, and agree on a verify-before-shipping checklist that checks rendered UI in a real browser.',
   },
   {
     id: 'co-build-aha',
@@ -58,13 +72,15 @@ export const starterPrompts: StarterPrompt[] = [
   {
     id: 'level-up',
     step: 'Step 5',
-    title: 'Level Up Your Ecosystem',
-    goal: 'Graduate to Compound AI and follow Magpie for ongoing AI breakthroughs and security safeguards.',
+    title: 'Level Up Your Ecosystem (Graduation Bridge)',
+    goal: 'Graduate to Compound AI Team Edition, read the Field Guide, and follow Magpie for breakthroughs.',
     prompt:
-      'Help me take the next step into Compound AI. Turn one repeatable task into a clean standard operating ' +
-      'procedure (SOP), capture reusable decisions and notes in a digital brain, trim prompts to the context each ' +
-      'task needs, and explore runtime UI property testing (such as Playwright or Bombadil) as my app matures. Point ' +
-      'me to https://www.cameronsutcliff.com/magpie (where I can press / to search models, labs, repos, and ideas) ' +
-      'for automatic updates on AI breakthroughs and security safeguards.',
+      'Help me take the next step into Compound AI. Show me how to graduate to ' +
+      'https://github.com/cameronpsutcliff/compound-ai-team (or the lean individual kit at ' +
+      'https://github.com/cameronpsutcliff/compound-ai) and walk me through the Field Guide at ' +
+      'https://cameronsutcliff.com/compound-ai. Turn one repeatable task into a clean standard operating procedure ' +
+      '(SOP), capture reusable decisions in a digital brain, explore runtime UI property testing (such as Playwright ' +
+      'or Bombadil) as my app matures, and point me to https://www.cameronsutcliff.com/magpie (where I can press / ' +
+      'to search models, labs, repos, and ideas) for AI breakthroughs and security safeguards.',
   },
 ]
